@@ -40,4 +40,4 @@ if (css.includes('@import \'vitepress/')) {
   throw new Error('standalone.css: some VitePress imports were not inlined.')
 }
 
-writeFileSync('dist/standalone.css', css)
+writeFileSync('dist/standalone.css', `@layer theme, base, components, utilities;\n\n${css}`)
