@@ -33,7 +33,8 @@
       "import": "./dist/vitepress-openapi.vue.es.js"
     },
     "./dist/style.css": "./dist/vitepress-openapi.css",
-    "./dist/standalone.css": "./dist/standalone.css"
+    "./dist/standalone.css": "./dist/standalone.css",
+    "./dist/standalone-style.css": "./dist/standalone-style.css"
   },
   "main": "./dist/vitepress-openapi.node.es.js",
   "module": "./dist/vitepress-openapi.node.es.js",

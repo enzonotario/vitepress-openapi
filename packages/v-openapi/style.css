@@ -1,2 +1,2 @@
-/* Component styles. */
-@import 'vitepress-openapi/dist/style.css';
+/* Component styles (layered utilities for standalone / Tailwind v4 hosts). */
+@import 'vitepress-openapi/dist/standalone-style.css';
