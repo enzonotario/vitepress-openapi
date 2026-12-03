@@ -1,7 +1,8 @@
 import { describe, expect, it } from 'vitest'
-import { createSSRApp, defineComponent, h } from 'vue'
+import { createSSRApp, defineComponent, effectScope, h } from 'vue'
 import { createI18n as createHostVueI18n, useI18n as useHostVueI18n } from 'vue-i18n'
 import { renderToString } from 'vue/server-renderer'
+import { useTheme } from '../../../src/composables/useTheme'
 import { createOpenapiI18n, useI18n as useOpenapiI18n } from '../../../src/lib/i18n'
 import { VOpenapi } from '../../../src/vue'
 
@@ -59,5 +60,37 @@ describe('createOpenapiI18n', () => {
 
     const html = await renderToString(app)
     expect(html).toContain('Hello from host app | foo@bar.com')
+  })
+
+  it('applies locale changes synchronously before the initial SSR render', async () => {
+    const Root = defineComponent({
+      setup() {
+        const { t } = useOpenapiI18n()
+        return () => h('div', t('Responses'))
+      },
+    })
+
+    const renderAfterLocaleSwitch = async (initial: 'en' | 'es', next: 'en' | 'es') => {
+      const scope = effectScope()
+      try {
+        useTheme().reset()
+        useTheme({ i18n: { locale: initial } })
+        const app = createSSRApp(Root)
+        scope.run(() => {
+          app.use(VOpenapi, { copyCode: false, vpDoc: false })
+        })
+        useTheme({ i18n: { locale: next } })
+        return await renderToString(app)
+      } finally {
+        scope.stop()
+      }
+    }
+
+    try {
+      expect(await renderAfterLocaleSwitch('en', 'es')).toContain('Respuestas')
+      expect(await renderAfterLocaleSwitch('es', 'en')).toContain('Responses')
+    } finally {
+      useTheme().reset()
+    }
   })
 })
