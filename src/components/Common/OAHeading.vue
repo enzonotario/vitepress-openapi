@@ -56,7 +56,7 @@ const id = computed(() => {
 
   const value = props.prefix ? `${props.prefix}-${slotText.value}` : slotText.value
 
-  return slugify(value, { decamelize: false })
+  return slugify(value, { decamelize: false, transliterate: false })
 })
 
 const themeConfig = useTheme()
