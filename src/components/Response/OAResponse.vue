@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import type { ResponseDescriptionSlotProps } from '../../types'
-import { computed, ref } from 'vue'
+import { computed, ref, useId } from 'vue'
 import { useI18n } from '@/lib/i18n'
 import { useTheme } from '../../composables/useTheme'
 import OAContentTypeSelect from '../Common/OAContentTypeSelect.vue'
@@ -35,7 +35,7 @@ const schema = computed(() => props.response.content?.[contentType.value]?.ui)
 
 const examples = computed(() => props.response.content?.[contentType.value]?.examples)
 
-const contentTypeId = `content-type-${Math.random().toString(36).substring(7)}`
+const contentTypeId = `content-type-${useId()}`
 
 const defaultView = useTheme().getResponseBodyDefaultView()
 const { t } = useI18n()
