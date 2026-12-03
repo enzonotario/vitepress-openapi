@@ -1,6 +1,6 @@
 <script setup>
 import { destr } from 'destr'
-import { computed } from 'vue'
+import { computed, onMounted, ref } from 'vue'
 import VueJsonPretty from 'vue-json-pretty'
 import { useTheme } from '../../../composables/useTheme'
 import 'vue-json-pretty/lib/styles.css'
@@ -27,8 +27,13 @@ const deep = computed(() => {
   return props.deep ?? themeConfig.getJsonViewerDeep() ?? 3
 })
 
+const hydrated = ref(false)
+onMounted(() => {
+  hydrated.value = true
+})
+
 const theme = computed(() => {
-  return isDark.value ? 'dark' : 'light'
+  return hydrated.value && isDark.value ? 'dark' : 'light'
 })
 </script>
 
