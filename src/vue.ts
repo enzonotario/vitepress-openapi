@@ -59,6 +59,7 @@ export const VOpenapi: Plugin<[VOpenapiOptions?]> = {
       },
       {
         immediate: true,
+        flush: 'sync',
       },
     )
 
