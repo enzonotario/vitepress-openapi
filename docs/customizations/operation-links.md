@@ -71,6 +71,12 @@ useTheme({
 | `transformHref` | `(href: string) => string` | `undefined` | Function to transform the href before rendering |
 | `createOperationLinkHtml` | `(href: string, method: string, title: string) => string` | `undefined` | Custom function to create the HTML for operation links |
 
+::: tip Custom `#description` slots
+`theme.enhanceApp` already registers `OAMarkdown` globally (via the Vue plugin). Operation links work when the OpenAPI `description` is rendered by that component (the default).
+
+If you replace `#description` with raw page Markdown, the `operationLink` plugin does not run. Prefer [`after-description`](/customizations/custom-slots#after-description) to append content, or wrap the text in `<OAMarkdown :content="..." />`.
+:::
+
 ### Usage in OpenAPI specification
 
 In the `description` field of an OpenAPI operation, you can write:

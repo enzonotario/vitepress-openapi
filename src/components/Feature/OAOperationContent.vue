@@ -53,7 +53,9 @@ const props = defineProps({
   },
 })
 
-const slots = defineSlots<{ [K in OperationSlot | OperationNestedSlot]?: (props: any) => any }>()
+const slots = defineSlots<{
+  [K in OperationSlot | OperationNestedSlot]?: (props: any) => any
+}>()
 
 const { t } = useI18n()
 
@@ -135,22 +137,21 @@ function hasSlot(name: OperationSlot): boolean {
       />
     </template>
 
-    <template
-      v-if="hasSlot('description')"
-      #description="description"
-    >
-      <slot
-        name="description"
-        v-bind="description"
-      />
-    </template>
-    <template
-      v-else
-      #description="description"
-    >
+    <template #description="description">
+      <template v-if="hasSlot('description')">
+        <slot
+          name="description"
+          v-bind="description"
+        />
+      </template>
       <OAMarkdown
-        v-if="description.operation.description"
+        v-else-if="description.operation.description"
         :content="description.operation.description"
+      />
+      <slot
+        v-if="slots['after-description']"
+        name="after-description"
+        v-bind="description"
       />
     </template>
 

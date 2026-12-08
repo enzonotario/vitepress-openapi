@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import type { OperationSlot, ResponseDescriptionSlotProps } from '../../types'
+import type { OperationNestedSlot, OperationSlot, ResponseDescriptionSlotProps } from '../../types'
 import OADocRoot from '../Common/OADocRoot.vue'
 import OAProvider from '../Context/OAProvider.vue'
 import OAOperationContent from './OAOperationContent.vue'
@@ -50,7 +50,7 @@ const emits = defineEmits([
   'update:spec',
 ])
 
-const slots = defineSlots<{ [K in OperationSlot]?: (props: any) => any } & {
+const slots = defineSlots<{ [K in OperationSlot | OperationNestedSlot]?: (props: any) => any } & {
   'response-description'?: (props: ResponseDescriptionSlotProps) => any
 }>()
 </script>
