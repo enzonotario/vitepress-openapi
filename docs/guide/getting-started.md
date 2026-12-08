@@ -94,6 +94,10 @@ export default {
 } satisfies Theme
 ```
 
+::: tip
+`theme.enhanceApp` installs the Vue plugin and registers every component globally, including `OAMarkdown`. You do not need to call `app.component('OAMarkdown', …)` yourself.
+:::
+
 :::
 
 ## OpenAPI Specification

@@ -50,13 +50,48 @@ Custom path and method display (e.g. endpoint URL and method badge).
 
 ### `description`
 
-Custom description content (supports markdown).
+Replaces the default operation description. The default renderer uses `OAMarkdown`, which runs the [`operationLink`](/customizations/operation-links) plugin.
+
+If you override this slot with raw Markdown in a VitePress page, that Markdown is **not** processed by `OAMarkdown`, so operation links like `[](/operations/getArtist)` will not get method badges. Either:
+
+- keep the OpenAPI `description` and use [`after-description`](#after-description) for extras, or
+- render the description yourself with `OAMarkdown` (globally registered by `theme.enhanceApp`):
+
+```vue
+<OAOperation operationId="getArtist">
+  <template #description="{ operation }">
+    <OAMarkdown
+      v-if="operation.description"
+      :content="operation.description"
+    />
+    <!-- your extras -->
+  </template>
+</OAOperation>
+```
 
 | Prop | Type | Description |
 |------|------|-------------|
 | `operation` | `Object` | Parsed operation object |
 | `method` | `String` | HTTP method |
 | `path` | `String` | Path pattern |
+
+### `after-description`
+
+Appended **after** the description (default `OAMarkdown` or your `#description` slot). Use this when you want to keep operation links working and only add content below the OpenAPI description.
+
+| Prop | Type | Description |
+|------|------|-------------|
+| `operation` | `Object` | Parsed operation object |
+| `method` | `String` | HTTP method |
+| `path` | `String` | Path pattern |
+
+```vue
+<OAOperation operationId="getArtist">
+  <template #after-description="{ operation }">
+    <p>Source: {{ operation['x-data-source'] }}</p>
+  </template>
+</OAOperation>
+```
 
 ### `security`
 
