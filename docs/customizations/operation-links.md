@@ -77,6 +77,10 @@ useTheme({
 If you replace `#description` with raw page Markdown, the `operationLink` plugin does not run. Prefer [`after-description`](/customizations/custom-slots#after-description) to append content, or wrap the text in `<OAMarkdown :content="..." />`.
 :::
 
+::: warning VitePress `base`
+Operation links are rendered as raw `<a href="…">` HTML, so VitePress does **not** apply [`withBase`](https://vitepress.dev/guide/asset-handling#base-url). If your site uses a non-root `base` (e.g. `/docs/`), include it in `transformHref` (or in `linkPrefix`).
+:::
+
 ### Usage in OpenAPI specification
 
 In the `description` field of an OpenAPI operation, you can write:
