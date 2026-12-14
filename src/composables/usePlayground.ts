@@ -1,6 +1,6 @@
 import type { OpenAPIV3 } from '@scalar/openapi-types'
 import type { OperationData } from '../lib/operation/operationData'
-import { hasInjectionContext, inject, ref } from 'vue'
+import { hasInjectionContext, inject, readonly, ref } from 'vue'
 import { OPERATION_DATA_KEY } from '../lib/operation/operationData'
 import { isResponseDownloadable } from '../lib/playground/responseDownloadable'
 import { serializeRequestBody } from '../lib/playground/serializeRequestBody'
@@ -219,6 +219,7 @@ export function usePlayground() {
     getSecuritySchemeDefaultValue,
     submitRequest,
     cleanupImageUrls,
+    parameterValues: operationData ? readonly(operationData.playground.parameterValues) : undefined,
     setParameterValue,
     setSecurityValue,
     hasOperationData: !!operationData,
