@@ -35,11 +35,13 @@ The `OASpec` component supports all operation slots for customizing the display 
 | `header` | Custom header content for operations |
 | `tags` | Custom tags display |
 | `path` | Custom path display |
-| `description` | Custom description content |
+| `description` | Custom description content (replaces default `OAMarkdown`) |
+| `after-description` | Content appended after the description (keeps default `OAMarkdown`) |
 | `security` | Custom security requirements display |
 | `parameters` | Custom parameters section |
 | `request-body` | Custom request body section |
 | `responses` | Custom responses section |
+| `response-description` | Custom description for each response status code |
 | `playground` | Custom playground/try-it section |
 | `code-samples` | Custom code samples section |
 | `branding` | Custom branding footer |

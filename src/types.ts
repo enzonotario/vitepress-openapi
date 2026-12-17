@@ -26,7 +26,7 @@ export type OperationSlot
  * Slots for parts inside an operation section, forwarded like `OperationSlot`.
  * They are not sections, so `operation.slots` and `operation.hiddenSlots` do not apply to them.
  */
-export type OperationNestedSlot = 'response-description'
+export type OperationNestedSlot = 'response-description' | 'after-description'
 
 export interface ResponseDescriptionSlotProps {
   operationId: string
